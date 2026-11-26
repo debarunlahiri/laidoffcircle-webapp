@@ -7,6 +7,7 @@ import AppHeader from "@/components/layout/app-header";
 import HeaderSearch from "@/components/search/header-search";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import { SkeletonLines } from "@/components/ui/skeleton";
 import { settingsSections } from "@/config/settings";
 
 const morePageTitles: Record<string, string> = {
@@ -93,7 +94,7 @@ export default function Topbar() {
   if (pathname === "/search") {
     return (
       <AppHeader className="topbar-searching">
-        <Suspense fallback={<span role="status">Loading search…</span>}>
+        <Suspense fallback={<SkeletonLines lines={1} label="Loading search" />}>
           <HeaderSearch
             onCancel={() => router.replace(searchReturnPath.current)}
           />

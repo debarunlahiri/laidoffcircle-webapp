@@ -106,7 +106,7 @@ export default function PrivacySettingsView() {
         <div className="settings-title-line">
           <span className="settings-save-status" role="status">
             {loading ? (
-              "Loading preferences…"
+              <span className="skeleton skeleton-line short" style={{ width: 110, display: "inline-block" }} />
             ) : saving ? (
               "Saving…"
             ) : error ? (
