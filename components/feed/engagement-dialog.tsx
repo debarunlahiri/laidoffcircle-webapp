@@ -1,4 +1,5 @@
 "use client";
+import InfiniteScroll from "@/components/ui/infinite-scroll";
 import PillTabs from "@/components/ui/pill-tabs";
 import VerifiedBadge from "@/components/ui/verified-badge";
 import Dialog from "@/components/ui/dialog";
@@ -101,9 +102,14 @@ export default function EngagementDialog({
         <p className="subtle-text">{tab.empty}</p>
       )}
       {list.hasMore && (
-        <button className="text-button" onClick={() => void list.loadMore()}>
-          Show more
-        </button>
+        <InfiniteScroll
+          hasMore={list.hasMore}
+          loading={list.loading}
+          error={list.error}
+          itemCount={list.data.length}
+          onLoadMore={list.loadMore}
+          label="Loading people…"
+        />
       )}
     </Dialog>
   );

@@ -1,4 +1,5 @@
 "use client";
+import InfiniteScroll from "@/components/ui/infinite-scroll";
 
 import PostCard from "@/components/feed/post-card";
 import Skeleton from "@/components/ui/skeleton";
@@ -34,14 +35,15 @@ export default function BookmarksView() {
           </Link>
         </section>
       )}
-      {feedHasMore && !feedError && (
-        <button
-          className="secondary"
-          disabled={feedLoading}
-          onClick={() => void loadMorePosts()}
-        >
-          Load more saved posts
-        </button>
+      {feedHasMore && (
+        <InfiniteScroll
+          hasMore={feedHasMore}
+          loading={feedLoading}
+          error={feedError}
+          itemCount={filteredPosts.length}
+          onLoadMore={loadMorePosts}
+          label="Loading saved posts…"
+        />
       )}
     </div>
   );

@@ -1,4 +1,5 @@
 "use client";
+import InfiniteScroll from "@/components/ui/infinite-scroll";
 import PillTabs from "@/components/ui/pill-tabs";
 import BottomSheet from "@/components/ui/bottom-sheet";
 import { useState } from "react";
@@ -177,13 +178,14 @@ export default function FeedView() {
         </p>
       )}
       {feedHasMore && (
-        <button
-          className="secondary"
-          disabled={feedLoading}
-          onClick={() => void loadMorePosts()}
-        >
-          Load more posts
-        </button>
+        <InfiniteScroll
+          hasMore={feedHasMore}
+          loading={feedLoading}
+          error={feedError}
+          itemCount={filteredPosts.length}
+          onLoadMore={loadMorePosts}
+          label="Loading posts…"
+        />
       )}
       {!feedLoading && !feedError && !filteredPosts.length && (
         <div className="empty card">

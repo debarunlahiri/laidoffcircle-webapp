@@ -67,6 +67,7 @@ export default function ChatWindow({
         conversation={conversation}
         scrollKey={chatOpen}
         loading={loading}
+        error={error}
         hasMore={hasMore}
         typing={typing}
         onLoadOlder={onLoadOlder}
